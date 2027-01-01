@@ -4,7 +4,7 @@ services:
     image: bludit-docker:latest
     container_name: bludit
     ports:
-      - "9090:80"
+      - "127.0.0.1:9090:80"
     volumes:
       - ./localhost/www/html:/var/www/html
     environment:
