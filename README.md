@@ -60,6 +60,16 @@ On the first start the container will:
    ```
 5. Bludit files are located in `localhost/www/html/bludit` on your local machine and are bind-mounted to `/var/www/html/bludit` inside the container
 
+### Opening Bludit from other devices
+
+By default, Bludit is only reachable from the computer running Docker. To open it from other devices on your network:
+
+1. Finish the Bludit installation first, so nobody else can set your admin password
+2. In `docker-compose.yml`, change `"127.0.0.1:9090:80"` to `"9090:80"`
+3. Run `docker compose up -d`
+
+If links or images then point to `localhost`, update the site URL in Bludit's settings.
+
 ## Start / Stop
 
 Because Bludit lives in a bind-mounted directory on your host, you can stop and start the container freely without losing your site.
